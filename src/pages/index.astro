@@ -1,0 +1,369 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Pic from "../components/Pic.astro";
+import "@fontsource/oranienbaum/400.css";
+import "@fontsource-variable/wix-madefor-text/wght.css";
+import "../styles/site.css";
+import displayFont from "@fontsource/oranienbaum/files/oranienbaum-cyrillic-400-normal.woff2?url";
+
+import joo from "../assets/img/joo.jpg";
+import irony from "../assets/img/irony.jpg";
+import lipki from "../assets/img/lipki.jpg";
+import katana from "../assets/img/katana.jpg";
+import mrock from "../assets/img/mrock.jpg";
+import ubud from "../assets/img/ubud.jpg";
+import baza from "../assets/img/baza.jpg";
+import bucha from "../assets/img/bucha.jpg";
+import hutir from "../assets/img/hutir.jpg";
+import salt from "../assets/img/salt1.jpg";
+import rooftop from "../assets/img/salt-rooftop.jpg";
+import founders from "../assets/img/founders.jpg";
+import water from "../assets/img/water.jpg";
+import bordeaux from "../assets/img/bordeaux.jpg";
+import bline from "../assets/img/bline.jpg";
+import fami from "../assets/img/fami.jpg";
+import koi from "../assets/img/koi.jpg";
+
+const SOON = "Розділ у розробці";
+const TG = "https://t.me/martinsarchitecture";
+const PHONE1 = { href: "tel:+380737570010", text: "+380 73 757 00 10" };
+const PHONE2 = { href: "tel:+380443322886", text: "+380 44 332 28 86" };
+const WA = { href: "https://wa.me/380731321345", text: "+380 73 132 13 45" };
+const MAIL = "welcome@martins.com.ua";
+const ADDRESS = "вул. Василя Тютюнника, 37/1, Київ, 03150";
+const MAP = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("вулиця Василя Тютюнника 37/1, Київ, 03150");
+
+const anchors = [
+  { href: "#scales", label: "Масштаби" },
+  { href: "#case", label: "Virgin Beach" },
+  { href: "#index", label: "Проєкти" },
+  { href: "#studio", label: "Студія" },
+  { href: "#contact", label: "Контакти" },
+];
+
+const ruler = [
+  { img: joo, scale: "1:1", name: "Крісло JOO", alt: "Синє крісло JOO — предметний дизайн Martins Studio", pos: "62% 50%" },
+  { img: lipki, scale: "1:20", name: "Квартира Lipki", alt: "Кухонний острів із мармуром у квартирі Lipki, Київ", pos: "50% 60%" },
+  { img: mrock, scale: "1:100", name: "Villa M-Rock", alt: "Вітальня-їдальня Villa M-Rock на Балі", pos: "50% 50%" },
+  { img: baza, scale: "1:500", name: "Готель BAZA", alt: "Лаунж із каміном у готелі BAZA, Поляниця", pos: "50% 55%" },
+  { img: salt, scale: "1:2000", name: "SALT of Virgin Beach", alt: "SALT of Virgin Beach, Балі: готель серед тропічного лісу над океаном", pos: "50% 55%" },
+];
+
+const scales = [
+  {
+    n: "1:1", name: "Предмет", lead: "Меблі й декор, які студія проєктує для своїх інтер'єрів і окремо.",
+    services: ["Предметний дизайн: меблі, декор"],
+    main: { img: joo, alt: "Крісло JOO — синє м'яке крісло, предметний дизайн Martins Studio", cap: "Крісло JOO", pos: "64% 50%" },
+    sec: { img: irony, alt: "Колекція меблів Irony: стіл і табурети з металу та дерева", cap: "Колекція Irony" },
+  },
+  {
+    n: "1:20", name: "Інтер'єр", lead: "Квартири, офіси, громадські простори — і навіть яхти.",
+    services: ["Дизайн квартири", "Дизайн офісу", "Громадські інтер'єри", "Дизайн яхт"],
+    main: { img: lipki, alt: "Квартира Lipki, Київ: кухонний острів із мармуром", cap: "Lipki — Київ", pos: "50% 60%" },
+    sec: { img: katana, alt: "Яхта Katana на воді", cap: "Katana yacht — Червоне море" },
+  },
+  {
+    n: "1:100", name: "Будинок", lead: "Приватні будинки й вілли: від концепції до авторського нагляду на будівництві.",
+    services: ["Житлова архітектура", "Реконструкція та реновація", "Авторський нагляд"],
+    main: { img: mrock, alt: "Villa M-Rock, Балі: вітальня-їдальня з видом на сад", cap: "Villa M-Rock — Балі" },
+    sec: { img: ubud, alt: "Ubud Hotel, Балі: дерев'яний павільйон біля басейну", cap: "Ubud Hotel — Убуд, Балі" },
+  },
+  {
+    n: "1:500", name: "Громадський простір", lead: "Готелі, ресторани, школи — простори, якими щодня користуються сотні людей.",
+    services: ["Архітектура в HoReCa", "Дизайн готелю", "Дизайн ресторану та бару", "Громадська архітектура"],
+    main: { img: baza, alt: "Готель BAZA, Поляниця: лаунж із каміном", cap: "BAZA — Поляниця" },
+    sec: { img: bucha, alt: "BUCHA SCHOOL: світлий атріум зі сходами-амфітеатром", cap: "BUCHA SCHOOL — Буча" },
+  },
+  {
+    n: "1:2000", name: "Девелопмент", lead: "Генплан, фінансова модель, інвестори, будівництво й управління об'єктом — в одній команді.",
+    services: ["Генеральний план", "Аналіз і фінмодель у 3 сценаріях", "Пошук інвесторів, тендери", "Будівництво та контроль"],
+    main: { img: hutir, alt: "HUTIR Island, Буча: будинки-куполи серед дерев над водою", cap: "HUTIR Island — Буча", pos: "50% 62%" },
+  },
+];
+
+const stages = [
+  "Аналіз і фінансова модель у 3 сценаріях",
+  "Концепція та проєктування",
+  "Фінансування й пошук інвесторів",
+  "Тендери",
+  "Будівництво та контроль",
+  "Маркетинг, продаж і оренда",
+  "Введення в експлуатацію та управління",
+];
+
+const projects = [
+  { name: "Water Gallery", type: "Інтер'єр", place: "Київ", img: water },
+  { name: "Bordeaux 70", type: "Інтер'єр", place: "Валенсія, Іспанія", img: bordeaux },
+  { name: "B'Line House", type: "Інтер'єр", place: "Берлін, Німеччина", img: bline },
+  { name: "Lipki", type: "Квартира", place: "Київ", img: lipki },
+  { name: "Ubud Hotel", type: "Готель", place: "Убуд, Балі", img: ubud },
+  { name: "Villa M-Rock", type: "Вілла, девелопмент", place: "Балі, Індонезія", img: mrock },
+  { name: "SALT of Virgin Beach Restaurant & Rooftop", type: "Ресторан", place: "Балі, Індонезія", img: rooftop },
+  { name: "Katana yacht", type: "Яхта", place: "Червоне море", img: katana },
+  { name: "BAZA", type: "Готель", place: "Поляниця, Карпати", img: baza },
+  { name: "BUCHA SCHOOL", type: "Школа", place: "Буча", img: bucha },
+  { name: "Fami Chef", type: "Ресторан", place: "Львів", img: fami },
+  { name: "KOI", type: "Кінотеатр", place: "Одеса", img: koi },
+];
+
+const futurePages = ["Архітектура", "Дизайн інтер'єру", "Девелопмент", "Медіа", "Блог", "Вакансії"];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Martins Studio",
+  description: "Архітектура, дизайн інтер'єру та девелопмент. Київ, з 2008 року.",
+  foundingDate: "2008",
+  founder: [{ "@type": "Person", name: "Ігор Мартін" }, { "@type": "Person", name: "Ольга Новікова" }],
+  telephone: ["+380737570010", "+380443322886"],
+  email: MAIL,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Василя Тютюнника, 37/1", addressLocality: "Київ", postalCode: "03150", addressCountry: "UA" },
+  sameAs: ["https://www.instagram.com/martins_architecture/", "https://www.facebook.com/martins.com.ua", "https://www.youtube.com/@martins_studio"],
+};
+---
+<Base
+  lang="uk"
+
+  title="Martins Studio — архітектура, дизайн інтер'єру, девелопмент | Київ"
+  description="Martins Studio, Київ: архітектура, дизайн інтер'єру й девелопмент — від крісла до готелю на Балі. З 2008 року, 500+ проєктів у 17 країнах."
+>
+  <Fragment slot="head">
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F3F4F1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101413'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23ECEFEB' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <header slot="header" class="hdr" data-hdr data-rec="UX-R002,UX-R003">
+    <div class="hdr__in">
+      <a href="#top" class="wordmark" aria-label="Martins Studio — на початок сторінки">martins</a>
+      <nav class="nav" aria-label="Розділи головної">
+        <ul class="nav__list">
+          {anchors.map((a) => <li><a class="link" href={a.href}>{a.label}</a></li>)}
+          <li><FutureLink note={SOON} class="nav__soon">Портфоліо</FutureLink></li>
+        </ul>
+      </nav>
+      <div class="hdr__tools">
+        <span class="langs" aria-label="Мова сторінки">
+          <span class="langs__cur" aria-current="true">UA</span>
+          <FutureLink note={SOON} class="langs__soon">EN</FutureLink>
+          <FutureLink note={SOON} class="langs__soon">RU</FutureLink>
+        </span>
+        <a class="hdr__tel link" href={PHONE1.href}>{PHONE1.text}</a>
+        <a class="btn btn--primary btn--sm" href="#contact">Зв'язатися</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+          <span class="menu-btn__bars" aria-hidden="true"></span><span class="visually-hidden">Меню</span>
+        </button>
+      </div>
+    </div>
+    <div class="menu" id="menu" data-menu hidden>
+      <nav aria-label="Меню" class="menu__nav">
+        <ul>
+          {anchors.map((a) => <li><a href={a.href} data-menu-link>{a.label}</a></li>)}
+          <li><FutureLink note={SOON}>Портфоліо</FutureLink></li>
+        </ul>
+      </nav>
+      <div class="menu__channels">
+        <a class="btn btn--primary btn--block" href={TG}>Написати в Telegram</a>
+        <a class="btn btn--ghost btn--block" href={PHONE1.href}>Подзвонити: {PHONE1.text}</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. hero -->
+  <Section id="hero" class="hero" rec="SP-R001,SP-R003,MA-R004">
+    <h1 class="hero__title" data-rec="UX-R001">Від крісла до готелю на Балі — архітектура, інтер'єр і девелопмент Martins Studio</h1>
+    <div class="hero__aside">
+      <p class="hero__lede">Проєктуємо на всіх масштабах — предмет, інтер'єр, будинок, готель, курорт. Київ, з 2008 року; проєкти у 17 країнах.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={TG}>Обговорити проєкт <span class="btn__arr" aria-hidden="true">→</span></a>
+        <a class="hero__call" href={PHONE1.href}><span class="hero__call-m">Подзвонити</span><span class="hero__call-d">{PHONE1.text}</span></a>
+      </div>
+    </div>
+    <ol class="ruler" aria-label="П'ять масштабів: від крісла до курорту">
+      {ruler.map((r, i) => (
+        <li class={`ruler__item ruler__item--${i + 1}`} style={`--i:${i}`}>
+          <figure>
+            <div class="ruler__frame">
+              <Pic src={r.img} alt={r.alt} pos={r.pos} eager={i === 4}
+                sizes={i === 4 ? "(min-width: 760px) 48vw, calc(100vw - 48px)" : i === 0 ? "(min-width: 760px) 120px, 112px" : "(min-width: 760px) 22vw, 1px"}
+                widths={i === 4 ? [480, 760, 960, 1200, 1600] : i === 0 ? [160, 240, 360] : [240, 360, 480, 640]} />
+            </div>
+            <figcaption><span class="ruler__scale">{r.scale}</span> {r.name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+    <p class="hero__mcap" aria-hidden="true"><span>1:1</span> → <span>1:2000</span></p>
+  </Section>
+
+  <!-- 2. scales -->
+  <Section id="scales" class="scales" label="Масштаби">
+    <div class="container sec-head">
+      <h2 class="h2">Масштаби</h2>
+      <p class="sec-head__lead">Масштаб креслення показує, наскільки великий об'єкт. Знайдіть свій — від речі, яку тримаєш у руках, до курорту з інвесторами.</p>
+    </div>
+    {scales.map((s, i) => (
+      <article class={`scale scale--${i + 1}`} data-scale>
+        <div class="container scale__grid">
+          <div class="scale__text">
+            <h3 class="scale__title"><span class="scale__num">{s.n}</span><span class="scale__name">{s.name}</span></h3>
+            <p class="scale__lead">{s.lead}</p>
+            <ul class="scale__services">{s.services.map((x) => <li>{x}</li>)}</ul>
+            {i === 4 && <p class="scale__more"><a class="link link--accent" href="#case">Кейс SALT of Virgin Beach — сім етапів девелопменту ↓</a></p>}
+          </div>
+          <figure class="scale__main" data-reveal>
+            <div class="frame"><Pic src={s.main.img} alt={s.main.alt} pos={s.main.pos}
+              sizes={i === 4 ? "100vw" : i === 3 ? "(min-width: 760px) 62vw, 100vw" : i === 2 ? "(min-width: 760px) 46vw, 100vw" : i === 1 ? "(min-width: 760px) 30vw, 100vw" : "(min-width: 760px) 22vw, 100vw"} /></div>
+            <figcaption>{s.main.cap}</figcaption>
+          </figure>
+          {s.sec && (
+            <figure class="scale__sec" data-reveal style="--reveal-delay:120ms">
+              <div class="frame"><Pic src={s.sec.img} alt={s.sec.alt} sizes="(min-width: 760px) 26vw, 66vw" /></div>
+              <figcaption>{s.sec.cap}</figcaption>
+            </figure>
+          )}
+        </div>
+      </article>
+    ))}
+  </Section>
+
+  <!-- 3. case -->
+  <Section id="case" class="case dark" label="Кейс SALT of Virgin Beach">
+    <div class="container case__grid">
+      <figure class="case__photo">
+        <div class="case__frame" data-parallax><Pic src={salt} alt="SALT of Virgin Beach, Балі: хвилясті дахи готелю над пляжем і тропічним лісом" sizes="(min-width: 1024px) 62vw, 100vw" widths={[640, 960, 1280, 1600, 2000, 2400]} /></div>
+        <figcaption>SALT of Virgin Beach — Балі, Індонезія</figcaption>
+      </figure>
+      <div class="case__text">
+        <p class="case__kicker">Кейс · 1:2000</p>
+        <h2 class="h2">SALT of Virgin Beach</h2>
+        <p class="case__place">Балі, Індонезія</p>
+        <p class="case__award"><span class="case__award-mark" aria-hidden="true"></span>Нагорода International Property Awards — Asia Pacific Property Awards 2025, разом із BIG WAVES DEVELOPMENT.</p>
+        <p>Готель, ресторан і rooftop над пляжем Virgin Beach. Martins Studio веде проєкт як девелопер — від фінансової моделі до управління об'єктом.</p>
+        <figure class="case__second">
+          <div class="frame"><Pic src={rooftop} alt="SALT of Virgin Beach Restaurant & Rooftop: дерев'яний дах-оболонка над залом ресторану" sizes="(min-width: 1024px) 28vw, 100vw" /></div>
+          <figcaption>Restaurant & Rooftop — Балі</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="container">
+      <h3 class="case__stages-title">Девелопмент: сім етапів в одній команді</h3>
+      <ol class="stages">
+        {stages.map((st, i) => (
+          <li class="stage" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="stage__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="stage__t">{st}</h3>
+          </li>
+        ))}
+      </ol>
+      <div class="case__cta">
+        <a class="btn btn--primary btn--on-dark" href={TG}>Обговорити девелопмент <span class="btn__arr" aria-hidden="true">→</span></a>
+        <a class="link link--on-dark" href={`mailto:${MAIL}`}>{MAIL}</a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. index -->
+  <Section id="index" class="index" label="Проєкти">
+    <div class="container index__grid">
+      <div class="index__head">
+        <h2 class="h2">Проєкти</h2>
+        <p class="sec-head__lead">Понад 500 проєктів з 2008 року. Дванадцять із них — від Берліна до Балі.</p>
+      </div>
+      <div class="index__table" data-index>
+        <div class="idx-row idx-row--head" aria-hidden="true"><span>Назва</span><span>Тип</span><span>Місце</span></div>
+        <ol class="idx">
+          {projects.map((p, i) => (
+            <li class="idx__item" data-idx={i}>
+              <FutureLink note="Сторінка проєкту — у розробці" class="idx-row">
+                <span class="idx__thumb"><Pic src={p.img} alt="" sizes="64px" widths={[128]} /></span>
+                <span class="idx__name">{p.name}</span>
+                <span class="idx__meta"><span class="idx__type">{p.type}</span><span class="idx__place">{p.place}</span></span>
+              </FutureLink>
+            </li>
+          ))}
+        </ol>
+        <p class="index__all"><FutureLink note={SOON} class="link">Усі проєкти</FutureLink></p>
+      </div>
+      <div class="index__preview" aria-hidden="true">
+        {projects.map((p, i) => (
+          <div class={`preview ${i === 0 ? "is-on" : ""}`} data-preview={i}>
+            <Pic src={p.img} alt="" sizes="(min-width: 1024px) 28vw, 1px" widths={[480, 640, 800]} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. studio -->
+  <Section id="studio" class="studio" label="Студія">
+    <div class="container studio__grid">
+      <figure class="studio__photo" data-reveal>
+        <div class="frame"><Pic src={founders} alt="Засновники Martins Studio Ігор Мартін і Ольга Новікова на сходах" sizes="(min-width: 760px) 520px, 100vw" widths={[400, 600, 800]} /></div>
+        <figcaption>Ігор Мартін і Ольга Новікова</figcaption>
+      </figure>
+      <div class="studio__text">
+        <h2 class="h2">Студія</h2>
+        <p class="studio__names">Ігор Мартін і Ольга Новікова заснували Martins Studio у 2008 році.</p>
+        <p class="studio__quote">Наш підхід — Life Development: простір під те, як ритм вашого життя зміниться з роками.</p>
+        <p>Архітектори, інженери й конструктори в одній команді: архітектура, інтер'єр, девелопмент і авторський нагляд. Понад 500 проєктів у 17 країнах — в Україні, Індонезії, на Близькому Сході, у США та Європі.</p>
+      </div>
+    </div>
+    <div class="container social">
+      <figure class="social__photo" data-reveal>
+        <div class="frame"><Pic src={hutir} alt="HUTIR Island, Буча: житлові куполи серед дерев" sizes="(min-width: 760px) 34vw, 100vw" pos="50% 40%" /></div>
+        <figcaption>HUTIR Island — Буча</figcaption>
+      </figure>
+      <div class="social__text">
+        <h3 class="h3">Соціальні проєкти</h3>
+        <ul class="social__list">
+          <li><span>HUTIR Island</span><span>Буча</span></li>
+          <li><span>MUST HOUSE</span><span>соціальний проєкт</span></li>
+          <li><span>CJC для Save Ukraine</span><span>благодійний проєкт</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. contact -->
+  <Section id="contact" class="contact dark" label="Контакти" rec="MA-R005">
+    <div class="container contact__grid">
+      <div class="contact__head">
+        <h2 class="h2">Контакти</h2>
+        <p class="contact__lead">Розкажіть про задачу — меблі, квартира, ресторан чи девелопмент. Відповідаємо в Telegram і телефоном.</p>
+      </div>
+      <div class="contact__main" data-rec="UX-R002,UX-R003">
+        <a class="contact__big" href={TG}><span class="contact__lbl">Telegram</span><span class="contact__val">@martinsarchitecture</span></a>
+        <a class="contact__big" href={PHONE1.href}><span class="contact__lbl">Телефон</span><span class="contact__val">{PHONE1.text}</span></a>
+      </div>
+      <ul class="contact__list">
+        <li><span class="contact__lbl">Телефон</span><a class="link link--on-dark" href={PHONE2.href}>{PHONE2.text}</a></li>
+        <li><span class="contact__lbl">WhatsApp</span><a class="link link--on-dark" href={WA.href}>{WA.text}</a></li>
+        <li><span class="contact__lbl">Для проєктів</span><a class="link link--on-dark" href={`mailto:${MAIL}`}>{MAIL}</a></li>
+        <li><span class="contact__lbl">Офіс</span><a class="link link--on-dark" href={MAP}>{ADDRESS} <span class="visually-hidden">(відкрити на карті)</span>↗</a></li>
+      </ul>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="ftr dark">
+    <div class="container ftr__grid">
+      <a href="#top" class="wordmark wordmark--dark" aria-label="Martins Studio — на початок сторінки">martins</a>
+      <ul class="ftr__pages" aria-label="Розділи сайту">
+        {futurePages.map((p) => <li><FutureLink note={SOON}>{p}</FutureLink></li>)}
+      </ul>
+      <ul class="ftr__social" aria-label="Соцмережі">
+        <li><a class="link link--on-dark" href="https://www.instagram.com/martins_architecture/">Instagram</a></li>
+        <li><a class="link link--on-dark" href="https://www.facebook.com/martins.com.ua">Facebook</a></li>
+        <li><a class="link link--on-dark" href="https://www.youtube.com/@martins_studio">YouTube</a></li>
+      </ul>
+      <p class="ftr__legal">© 2026 Martins Studio · Київ</p>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  import "../scripts/site.ts";
+</script>

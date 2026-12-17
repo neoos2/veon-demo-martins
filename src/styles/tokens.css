@@ -1,0 +1,50 @@
+/* Hallmark · shape: scale-ladder · genre: editorial · theme: custom · job: hire · idea: "Від 1:1 до 1:2000 — главная проходит по масштабам чертежа, от кресла до курорта, фото растут вместе с масштабом" · vibe: "холодний мел, базальт, дидона, точність креслення"
+ * paper: #F3F4F1 · accent: #0A6A68 · display: Oranienbaum · body: Wix Madefor Text · hero: H1 дидоной + линейка из 5 растущих фото от кресла JOO до SALT of Virgin Beach за правым краем · nav: тонкая фиксированная шапка с якорями, номером и «Зв'язатися» · footer: базальт, каналы по назначению, соцсети текстом · imagery: client photos · signature: огромные числа масштаба 1:1 → 1:2000 и растущие кадры
+ * axes: chalk/didone/lagoon · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P (портрет основателей 800 px), подан не шире 520 px CSS */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* palette */
+  --color-paper: #F3F4F1;
+  --color-surface: #E4E7E2;
+  --color-ink: #121615;
+  --color-muted: #4D5552;
+  --color-accent: #0A6A68;
+  --color-accent-deep: #064B4A;
+  --color-basalt: #101413;
+  --color-on-dark: #ECEFEB;
+  --color-on-dark-muted: #9EA8A3;
+  --color-accent-on-dark: #5FC2B9;
+  --color-border-ui: #7C8580;
+  --color-hairline: #C3C9C5;
+  --color-white: #FFFFFF;
+  /* base aliases used by global.css */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+
+  /* type */
+  --font-display: "Oranienbaum", "Times New Roman", serif;
+  --font-body: "Wix Madefor Text Variable", "Wix Madefor Text", system-ui, sans-serif;
+  --fs-scale: clamp(64px, 14vw, 200px);
+  --fs-h1: clamp(38px, 6.2vw, 88px);
+  --fs-h2: clamp(34px, 4vw, 56px);
+  --fs-h3: 22px;
+  --fs-body: clamp(16px, 0.9rem + 0.3vw, 18px);
+  --fs-small: 15px;
+  --fs-tiny: 13px;
+
+  /* space: 8-pt rhythm */
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 40px; --s-5: 64px; --s-6: 104px; --s-7: 160px;
+  --gutter: 24px;
+  --pad: 24px;
+  --container: 1440px;
+  --section-gap: clamp(64px, 9vw, 144px);
+  --header-h: 56px;
+
+  --radius: 0;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: var(--pad);
+}
+@media (min-width: 1024px) { :root { --pad: 48px; --header-h: 72px; } }
+@media (min-width: 1440px) { :root { --pad: 72px; } }

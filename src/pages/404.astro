@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import "@fontsource/oranienbaum/400.css";
+import "@fontsource-variable/wix-madefor-text/wght.css";
+import "../styles/site.css";
+---
+<Base lang="uk" title="Сторінку не знайдено — Martins Studio" description="Такої сторінки немає. Поверніться на головну Martins Studio.">
+  <section class="nf">
+    <p class="nf__num">404</p>
+    <h1 class="h2">Такої сторінки немає</h1>
+    <p>Можливо, розділ ще в розробці. Поверніться на головну або напишіть нам.</p>
+    <p class="nf__links"><a class="btn btn--primary" href={import.meta.env.BASE_URL}>На головну</a> <a class="link" href="https://t.me/martinsarchitecture">Telegram</a></p>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100vh; display: grid; align-content: center; gap: var(--s-3); padding: var(--pad); max-width: 760px; }
+  .nf__num { font-family: var(--font-display); font-size: var(--fs-scale); line-height: .9; color: var(--color-accent); }
+  .nf__links { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+</style>
